@@ -42,7 +42,7 @@ modrinth {
         }
     }
     gameVersions.addAll(
-        "26.1"
+        "26.4"
     )
     loaders.add("fabric")
     changelog.set(rootProject.file("CHANGELOG.md").readText())
