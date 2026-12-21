@@ -22,10 +22,10 @@ public abstract class ModBadgeRendererMixin {
     protected Mod mod;
 
     @Shadow
-    public abstract void drawBadge(GuiGraphicsExtractor drawContext, FormattedCharSequence text, int outlineColor, int fillColor, int mouseX, int mouseY);
+    public abstract void drawBadge(GuiGraphicsExtractor drawContext, FormattedCharSequence text, int outlineColor, int fillColor);
 
     @Inject(method = "draw", at = @At(value = "INVOKE", target = "Ljava/util/Set;forEach(Ljava/util/function/Consumer;)V"), cancellable = true)
-    public void drawCustomBadges(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, CallbackInfo ci, @Local(name = "badges") Set<Mod.Badge> originalBadges) {
+    public void drawCustomBadges(GuiGraphicsExtractor drawContext, CallbackInfo ci, @Local(name = "badges") Set<Mod.Badge> originalBadges) {
         ExtraBadges.getInstance()
                 .getExtraBadges(mod.getId(), originalBadges)
                 .forEach(extraBadge -> drawBadge(
@@ -34,9 +34,7 @@ public abstract class ModBadgeRendererMixin {
                                 .withStyle(style -> style.withColor(extraBadge.getLabelColorOrDefault()))
                                 .getVisualOrderText(),
                         extraBadge.getOutlineColorOrDefault(),
-                        extraBadge.getFillColorOrDefault(),
-                        mouseX,
-                        mouseY
+                        extraBadge.getFillColorOrDefault()
                 ));
         ci.cancel();
     }
